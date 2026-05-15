@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Muro de actividad</title>
+        <link rel="stylesheet" th:href="@{/styles.css}">
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/buscar}">Buscar películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculas}">Mis películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculascompartidas}">Recibidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+        <h1>Muro de actividad</h1>
+
+        <hr>
+        <div th:each="act : ${actividades}">
+            <p><span th:text="${act.texto}"></span></p>
+            <p><small th:text="${act.fecha}"></small></p>
+            <hr>
+        </div>
+
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Detalle de película</title>
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/buscar}">Buscar películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculas}">Mis películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculascompartidas}">Recibidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/muro}">Muro</a>
+                </li>
+                <li>
+                    <a th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+
+        <h2>Detalle de película</h2>
+
+        <div th:if="${pelicula != null}">
+
+        <h1 th:text="${pelicula.titulo}"></h1>
+
+        <img th:if="${pelicula.poster != null}" th:src="${pelicula.poster}" alt="Poster de la película" width="200">
+
+        <p><b>ID IMDB:</b> <span th:text="${pelicula.imdbID}"></span></p>
+
+        <p><b>Director:</b> <span th:text="${pelicula.director}"></span></p>
+
+        <p><b>Guionistas:</b> <span th:text="${pelicula.guionistas}"></span></p>
+
+        <p><b>Actores:</b> <span th:text="${pelicula.actores}"></span></p>
+
+        <p><b>Género:</b> <span th:text="${pelicula.genero}"></span></p>
+
+        <p><b>Año:</b> <span th:text="${pelicula.fecha}"></span></p>
+
+        <p><b>Duración:</b> <span th:text="${pelicula.duracion}"></span></p>
+
+        <p><b>Sinopsis:</b> <span th:text="${pelicula.sinopsis}"></span></p>
+
+        <p><b>Idioma:</b> <span th:text="${pelicula.idioma}"></span></p>
+
+        <p><b>País:</b> <span th:text="${pelicula.pais}"></span></p>
+
+        <p><b>Puntuación IMDb:</b> <span th:text="${pelicula.puntuacionImdb}"></span></p>
+
+        <p><b>Votos IMDb:</b> <span th:text="${pelicula.votosImdb}"></span></p>
+
+        </div>
+
+        <div th:if="${pelicula == null}">
+            <p>No se ha encontrado la película.</p>
+        </div>
+
+        <br>
+        <hr>
+        <br>
+
+        <a style="margin: 20px;" th:href="@{/mispeliculas}">Ver mis películas</a>
+        <a style="margin-right: 20px;" th:href="@{/mispeliculascompartidas}">Ver recibidas</a>
+        <a style="margin-right: 20px;" th:href="@{/mispeliculasenviadas}">Ver enviadas</a>
+        <a style="margin-right: 20px;" th:href="@{/buscar}">Buscar</a>
+        
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

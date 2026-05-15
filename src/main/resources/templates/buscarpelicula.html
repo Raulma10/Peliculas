@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Buscar Películas</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/mispeliculas}">Mis películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculascompartidas}">Recibidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/muro}">Muro</a>
+                </li>
+                <li>
+                    <a  th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+        <h2>Buscar película</h2>
+
+        <form action="/resultado" method="get">
+            <input type="text" name="titulo" placeholder="Título película">
+            <button type="submit">Buscar</button>
+        </form><br>
+        <a style="margin-left: 20px; margin-right: 20px;" th:href="@{/mispeliculas}">Ver mis películas</a>
+        <a style="margin-right: 20px;" th:href="@{/mispeliculascompartidas}">Ver recibidas</a>
+        <a th:href="@{/mispeliculasenviadas}">Ver enviadas</a>
+
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

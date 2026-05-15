@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Registro</title>
+    </head>
+    <body>
+
+        <h2>Registro de usuario</h2>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post">
+
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required>
+            <p th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            <br>
+            
+            <label>Apellido 1:</label>
+            <input type="text" name="apellido1" required>
+            <p th:if="${#fields.hasErrors('apellido1')}" th:errors="*{apellido1}"></p>
+
+            <br>
+
+            <label>Apellido 2:</label>
+            <input type="text" name="apellido2">
+
+            <br>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            <br>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            <br>
+
+            <label>Año nacimiento:</label>
+            <input type="number" name="anioNacimiento" required> <p th:if="${#fields.hasErrors('anioNacimiento')}" th:errors="*{anioNacimiento}"></p>
+            <br>
+
+            <label>Telefono:</label>
+            <input type="text" name="telefono" required>
+            <p th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+            <br><br>
+
+            <button type="submit">Registrarse</button>
+
+        </form>
+
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

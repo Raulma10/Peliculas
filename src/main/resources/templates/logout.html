@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
+        <title>Cerrar Sesión</title>
+    </head>
+    <body>
+        <div>
+            <form th:action="@{/logout}" method="post">
+                <h1>Cerrar Sesión</h1><br>
+                <input type="submit" name="logout"  value="Cerrar Sesión" class="boton">
+                <a th:href="@{/buscar}" class="boton">Cancelar</a>
+            </form><br>
+        </div>
+    </body>
+</html>

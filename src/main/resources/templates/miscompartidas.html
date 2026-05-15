@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Películas recibidas</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/buscar}">Buscar películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculas}">Mis películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/muro}">Muro</a>
+                </li>
+                <li>
+                    <a th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+
+        <h2>Películas compartidas para mí</h2>
+
+
+        <ul th:each="recibidas : ${recibidas}">
+            <li>
+                
+                <a th:href="@{/pelicula/detalle(id=${recibidas.pelicula.imdbID})}" th:text="${recibidas.pelicula.titulo}"></a>
+                <p>Enviada por: <span th:text="${recibidas.remitente.nombre}"></span></p>
+                <p th:text="${#temporals.format(recibidas.fecha, 'dd/MM/yyyy HH:mm')}"></p>
+                <form th:action="@{/puntuar}" method="post">
+                    <input type="hidden" name="idRecibida" th:value="${recibidas.id}">
+
+                    <div class="rating">
+
+                        <input type="radio" th:id="'star5-' + ${recibidas.id}" name="puntuacion" value="5">
+                        <label th:for="'star5-' + ${recibidas.id}">★</label>
+
+                        <input type="radio" th:id="'star4-' + ${recibidas.id}" name="puntuacion" value="4">
+                        <label th:for="'star4-' + ${recibidas.id}">★</label>
+
+                        <input type="radio" th:id="'star3-' + ${recibidas.id}" name="puntuacion" value="3">
+                        <label th:for="'star3-' + ${recibidas.id}">★</label>
+
+                        <input type="radio" th:id="'star2-' + ${recibidas.id}" name="puntuacion" value="2">
+                        <label th:for="'star2-' + ${recibidas.id}">★</label>
+
+                        <input type="radio" th:id="'star1-' + ${recibidas.id}" name="puntuacion" value="1">
+                        <label th:for="'star1-' + ${recibidas.id}">★</label>
+
+                    </div>
+                    <button type="submit">Puntuar</button>
+                </form>
+            </li>
+        </ul>
+        <a style="margin: 20px;" th:href="@{/mispeliculas}">Ver mis películas</a>
+        <a style="margin: 20px;" th:href="@{/mispeliculasenviadas}">Ver enviadas</a>
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

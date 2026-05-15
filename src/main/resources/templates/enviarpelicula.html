@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Enviar pelicula</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/buscar}">Buscar películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculas}">Mis películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculascompartidas}">Recibidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/muro}">Muro</a>
+                </li>
+                <li>
+                    <a th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+
+        <h2>Enviar película a usuario</h2>
+
+        <p th:text="${titulo}"></p>
+        <ul>
+            <li th:each="usuario : ${usuarios}">
+                <form th:action="@{/enviar}" method="post">
+                    <span th:text="${usuario.nombre}"></span>
+                    <input type="hidden" name="id" th:value="${imdbID}">
+                    <input type="hidden" name="email" th:value="${usuario.email}">
+                    <button type="submit">Enviar</button>
+                </form>
+            </li>
+        </ul>
+        <a style="margin: 20px;" th:href="@{/mispeliculas}">Ver mis películas</a>        
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Películas favoritas</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li>
+                    <a th:href="@{/buscar}">Buscar películas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculascompartidas}">Recibidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/mispeliculasenviadas}">Enviadas</a>
+                </li>
+                <li>
+                    <a th:href="@{/muro}">Muro</a>
+                </li>
+                <li>
+                    <a th:href="@{/logout}">Cerrar sesión</a>
+                </li>
+            </ul>
+        </nav>
+        <h2>Mis películas</h2>
+        <ul>
+            <li style="margin: 20px;" th:each="pelicula : ${peliculas}">
+                <a  style="margin-right: 20px;" th:href="@{'/pelicula/detalle'(id=${pelicula.imdbID})}"
+                th:text="${pelicula.titulo}"></a>
+                <button style="margin-top: 10px;" class="button"><a th:href="@{'/enviar'(id=${pelicula.imdbID})}">Enviar</a></button>
+            </li>
+        </ul>
+        <a style="margin: 20px;" th:href="@{/mispeliculascompartidas}">Ver recibidas</a>
+        <a style="margin: 20px;" th:href="@{/mispeliculasenviadas}">Ver enviadas</a>
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>

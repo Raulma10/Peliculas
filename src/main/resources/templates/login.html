@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <title>Inicio de sesión</title>
+    </head>
+    <body>
+
+        <h2>Login</h2>
+
+        <form th:action="@{/login}" method="post">
+            <input type="text" name="email" placeholder="Email">
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p th:if="${error}" th:text="${error}"></p>
+
+        <a style="margin: 20px;" th:href="@{/registro}">Nuevo usuario</a>
+
+    </body>
+    <footer class="footer">
+        <p>Películas App - Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Raúl Martín Alcañiz</strong></p>
+    </footer>
+</html>
